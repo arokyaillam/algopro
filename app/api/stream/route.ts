@@ -1,4 +1,3 @@
-const API_STREAM = `
 import { signalBroadcaster } from '@/lib/services/signal-broadcaster';
 
 export const dynamic = 'force-dynamic';
@@ -10,7 +9,7 @@ export async function GET() {
     start(controller) {
       // Send initial connection message
       controller.enqueue(
-        encoder.encode(\`data: \${JSON.stringify({ type: 'connected', message: 'SSE stream connected' })}\\n\\n\`)
+        encoder.encode(`data: ${JSON.stringify({ type: 'connected', message: 'SSE stream connected' })}\n\n`)
       );
 
       // Subscribe to signals
@@ -24,14 +23,14 @@ export async function GET() {
         };
         
         controller.enqueue(
-          encoder.encode(\`data: \${JSON.stringify(data)}\\n\\n\`)
+          encoder.encode(`data: ${JSON.stringify(data)}\n\n`)
         );
       });
 
       // Heartbeat to keep connection alive
       const heartbeat = setInterval(() => {
         controller.enqueue(
-          encoder.encode(\`data: \${JSON.stringify({ type: 'heartbeat', timestamp: new Date().toISOString() })}\\n\\n\`)
+          encoder.encode(`data: ${JSON.stringify({ type: 'heartbeat', timestamp: new Date().toISOString() })}\n\n`)
         );
       }, 30000);
 
@@ -52,4 +51,3 @@ export async function GET() {
     },
   });
 }
-`;

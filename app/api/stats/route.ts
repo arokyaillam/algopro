@@ -1,4 +1,3 @@
-const API_STATS = `
 import { NextResponse } from 'next/server';
 import { DatabaseService } from '@/lib/db/queries';
 import { signalBroadcaster } from '@/lib/services/signal-broadcaster';
@@ -26,4 +25,3 @@ export async function GET() {
     );
   }
 }
-`;

@@ -1,4 +1,3 @@
-const LIVE_CHART = `
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,7 +19,7 @@ export function LiveChart({ instrumentKey }: LiveChartProps) {
 
   useEffect(() => {
     // Fetch initial candle data
-    fetch(\`/api/candles/\${encodeURIComponent(instrumentKey)}?limit=30\`)
+    fetch(`/api/candles/${encodeURIComponent(instrumentKey)}?limit=30`)
       .then(res => res.json())
       .then(result => {
         if (result.success) {
@@ -72,4 +71,3 @@ export function LiveChart({ instrumentKey }: LiveChartProps) {
     </Card>
   );
 }
-`;

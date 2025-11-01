@@ -1,4 +1,3 @@
-const DB_SCHEMA = `
 import { sqliteTable, text, integer, real } from 'drizzle-orm/sqlite-core';
 
 export const ticks = sqliteTable('ticks', {
@@ -45,4 +44,3 @@ export type Candle = typeof candles.$inferSelect;
 export type NewCandle = typeof candles.$inferInsert;
 export type Signal = typeof signals.$inferSelect;
 export type NewSignal = typeof signals.$inferInsert;
-`;

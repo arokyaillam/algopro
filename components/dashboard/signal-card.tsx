@@ -1,4 +1,3 @@
-const SIGNAL_CARD = `
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -35,7 +34,7 @@ export function SignalCard({ signal }: SignalCardProps) {
           <CardTitle className="text-lg font-bold">
             {signal.instrumentKey}
           </CardTitle>
-          <Badge className={\`\${signalColors[signal.signal]} text-white\`}>
+          <Badge className={`${signalColors[signal.signal]} text-white`}>
             {signalIcons[signal.signal]}
             <span className="ml-1">{signal.signal}</span>
           </Badge>
@@ -62,7 +61,7 @@ export function SignalCard({ signal }: SignalCardProps) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Expected Move</p>
-            <p className={\`text-lg font-semibold \${signal.expectedMove >= 0 ? 'text-green-600' : 'text-red-600'}\`}>
+            <p className={`text-lg font-semibold ${signal.expectedMove >= 0 ? 'text-green-600' : 'text-red-600'}`}>
               {signal.expectedMove >= 0 ? '+' : ''}{signal.expectedMove.toFixed(2)}
             </p>
           </div>
@@ -104,4 +103,3 @@ export function SignalCard({ signal }: SignalCardProps) {
     </Card>
   );
 }
-`;

@@ -1,4 +1,3 @@
-const WS_SERVER = `
 import { upstoxWS } from '../lib/services/upstox-websocket';
 import { TickAggregator } from '../lib/services/tick-aggregator';
 import { MarketAnalyzer } from '../lib/services/market-analyzer';
@@ -109,7 +108,7 @@ aggregator.onCandle((candle, ticks, orderBook) => {
     // Broadcast to SSE subscribers
     signalBroadcaster.broadcast(signal);
 
-    console.log(\`📊 Signal: \${signal.instrumentKey} - \${signal.signal} (Confidence: \${signal.confidence.toFixed(1)}%)\`);
+    console.log(`📊 Signal: ${signal.instrumentKey} - ${signal.signal} (Confidence: ${signal.confidence.toFixed(1)}%)`);
 
   } catch (error) {
     console.error('Error handling candle:', error);
@@ -132,15 +131,3 @@ process.on('SIGTERM', () => {
   upstoxWS.disconnect();
   process.exit(0);
 });
-`;
-
-console.log(`
-✅ Part 1 Complete! 
-
-📁 Files Created:
-- lib/services/market-analyzer.ts
-- lib/services/signal-broadcaster.ts  
-- services/websocket-server.ts
-
-🔄 Continue for API Routes & Components...
-`);

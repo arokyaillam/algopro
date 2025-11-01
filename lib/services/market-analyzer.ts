@@ -1,5 +1,4 @@
-const MARKET_ANALYZER = `
-import type { AggregatedCandle, TickData, OrderBookLevel, MarketMetrics, TradingSignal, SignalType } from '../types';
+import { AggregatedCandle, TickData, OrderBookLevel, MarketMetrics, TradingSignal, SignalType } from '../types';
 
 export class MarketAnalyzer {
   private static calculateOBI(levels: OrderBookLevel[]): number {
@@ -138,11 +137,11 @@ export class MarketAnalyzer {
 
     // Determine signal
     let signal: SignalType;
-    if (netScore > 25 && confidence > 0.35) signal = 'STRONG_BUY';
-    else if (netScore > 12) signal = 'BUY';
-    else if (netScore < -25 && confidence > 0.35) signal = 'STRONG_SELL';
-    else if (netScore < -12) signal = 'SELL';
-    else signal = 'NEUTRAL';
+    if (netScore > 25 && confidence > 0.35) signal = SignalType.STRONG_BUY;
+    else if (netScore > 12) signal = SignalType.BUY;
+    else if (netScore < -25 && confidence > 0.35) signal = SignalType.STRONG_SELL;
+    else if (netScore < -12) signal = SignalType.SELL;
+    else signal = SignalType.NEUTRAL;
 
     return {
       instrumentKey: candle.instrumentKey,
@@ -158,4 +157,3 @@ export class MarketAnalyzer {
     };
   }
 }
-`;

@@ -1,4 +1,3 @@
-const DB_QUERIES = `
 import { db } from './client';
 import { ticks, candles, signals } from './schema';
 import type { NewTick, NewCandle, NewSignal } from './schema';
@@ -82,4 +81,3 @@ export class DatabaseService {
     };
   }
 }
-`;
