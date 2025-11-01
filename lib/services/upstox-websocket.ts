@@ -1,4 +1,3 @@
-const UPSTOX_WS = `
 import WebSocket from 'ws';
 import protobuf from 'protobufjs';
 import axios from 'axios';
@@ -33,7 +32,7 @@ export class UpstoxWebSocketService {
       {
         headers: {
           'Accept': 'application/json',
-          'Authorization': \`Bearer \${process.env.UPSTOX_ACCESS_TOKEN}\`,
+          'Authorization': `Bearer ${process.env.UPSTOX_ACCESS_TOKEN}`,
         },
       }
     );
@@ -107,7 +106,7 @@ export class UpstoxWebSocketService {
       this.reconnectAttempts++;
       const delay = Math.min(1000 * Math.pow(2, this.reconnectAttempts), 30000);
       
-      console.log(\`🔄 Reconnecting in \${delay}ms (attempt \${this.reconnectAttempts})\`);
+      console.log(`🔄 Reconnecting in ${delay}ms (attempt ${this.reconnectAttempts})`);
       
       setTimeout(() => {
         this.connect(instruments, mode);
@@ -131,7 +130,7 @@ export class UpstoxWebSocketService {
     };
 
     this.ws.send(JSON.stringify(data));
-    console.log(\`📡 Subscribed to \${instruments.length} instruments in \${mode} mode\`);
+    console.log(`📡 Subscribed to ${instruments.length} instruments in ${mode} mode`);
   }
 
   onTick(callback: (instrumentKey: string, data: any, timestamp: string) => void) {
@@ -153,4 +152,3 @@ export class UpstoxWebSocketService {
 
 // Singleton instance
 export const upstoxWS = new UpstoxWebSocketService();
-`;

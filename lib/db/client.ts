@@ -1,4 +1,3 @@
-const DB_CLIENT = `
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import * as schema from './schema';
@@ -8,7 +7,7 @@ export const db = drizzle(sqlite, { schema });
 
 // Initialize database
 export function initDatabase() {
-  sqlite.exec(\`
+  sqlite.exec(`
     CREATE TABLE IF NOT EXISTS ticks (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       instrument_key TEXT NOT NULL,
@@ -55,11 +54,10 @@ export function initDatabase() {
 
     CREATE INDEX IF NOT EXISTS idx_signals_instrument_timestamp 
     ON signals(instrument_key, timestamp);
-  \`);
+  `);
   
   console.log('✅ Database initialized');
 }
 
 // Call on startup
 initDatabase();
-`;

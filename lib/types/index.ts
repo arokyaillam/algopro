@@ -1,4 +1,3 @@
-const TYPES = `
 export enum SignalType {
   STRONG_BUY = 'STRONG_BUY',
   BUY = 'BUY',
@@ -101,4 +100,3 @@ export interface UpstoxFeedData {
   }>;
   currentTs?: string;
 }
-`;

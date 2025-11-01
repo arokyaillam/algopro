@@ -1,4 +1,3 @@
-const SIGNALS_PAGE = `
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -32,7 +31,7 @@ export default function SignalsHistoryPage() {
       .then(data => {
         if (data.success) {
           const instrumentKeys = data.signals.map((s: TradingSignal) => s.instrumentKey);
-          setInstruments([...new Set(instrumentKeys)]);
+          setInstruments([...new Set<string>(instrumentKeys)]);
           if (instrumentKeys.length > 0) {
             setSelectedInstrument(instrumentKeys[0]);
           }
@@ -46,7 +45,7 @@ export default function SignalsHistoryPage() {
     if (!selectedInstrument) return;
 
     setLoading(true);
-    fetch(\`/api/signals/\${encodeURIComponent(selectedInstrument)}?limit=50\`)
+    fetch(`/api/signals/${encodeURIComponent(selectedInstrument)}?limit=50`)
       .then(res => res.json())
       .then(data => {
         if (data.success) {
@@ -120,7 +119,7 @@ export default function SignalsHistoryPage() {
                         {formatDistanceToNow(new Date(signal.timestamp), { addSuffix: true })}
                       </p>
                     </div>
-                    <Badge className={\`\${signalColors[signal.signal as SignalType]} text-white\`}>
+                    <Badge className={`${signalColors[signal.signal as SignalType]} text-white`}>
                       {signal.signal}
                     </Badge>
                   </div>
@@ -143,7 +142,7 @@ export default function SignalsHistoryPage() {
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground">Expected Move</p>
-                      <p className={\`text-lg font-semibold \${signal.expectedMove >= 0 ? 'text-green-600' : 'text-red-600'}\`}>
+                      <p className={`text-lg font-semibold ${signal.expectedMove >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                         {signal.expectedMove >= 0 ? '+' : ''}{signal.expectedMove.toFixed(2)}
                       </p>
                     </div>
@@ -178,4 +177,3 @@ export default function SignalsHistoryPage() {
     </div>
   );
 }
-`;

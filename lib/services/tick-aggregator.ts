@@ -1,4 +1,3 @@
-const TICK_AGGREGATOR = `
 import type { TickData, AggregatedCandle, OrderBookLevel } from '../types';
 
 export class TickAggregator {
@@ -107,4 +106,3 @@ export class TickAggregator {
     return this.tickBuffers.get(instrumentKey) || [];
   }
 }
-`;

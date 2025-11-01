@@ -1,4 +1,3 @@
-const METRICS_GRID = `
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,7 +16,7 @@ export function MetricsGrid({ metrics }: MetricsGridProps) {
     { label: 'Depth Div %', value: metrics.depthDivergence.toFixed(2), icon: BarChart3, color: 'text-orange-600' },
     { label: 'Tick Imbalance', value: metrics.tickImbalance.toFixed(4), icon: TrendingUp, color: 'text-green-600' },
     { label: 'Combined Flow', value: metrics.combinedImbalance.toFixed(4), icon: Zap, color: 'text-purple-600' },
-    { label: 'VWTP', value: \`₹\${metrics.vwtp.toFixed(2)}\`, icon: Activity, color: 'text-cyan-600' },
+    { label: 'VWTP', value: `₹${metrics.vwtp.toFixed(2)}`, icon: Activity, color: 'text-cyan-600' },
     { label: 'VWAP Dev %', value: metrics.vwapDeviation.toFixed(2), icon: TrendingUp, color: 'text-cyan-600' },
     { label: 'Spread (bps)', value: metrics.spreadBps.toFixed(2), icon: Activity, color: 'text-red-600' },
     { label: 'Price Velocity', value: metrics.priceVelocity.toFixed(6), icon: Zap, color: 'text-yellow-600' },
@@ -33,7 +32,7 @@ export function MetricsGrid({ metrics }: MetricsGridProps) {
           <Card key={idx} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-2">
               <CardTitle className="text-xs text-muted-foreground flex items-center gap-1">
-                <Icon className={\`w-3 h-3 \${item.color}\`} />
+                <Icon className={`w-3 h-3 ${item.color}`} />
                 {item.label}
               </CardTitle>
             </CardHeader>
@@ -46,4 +45,3 @@ export function MetricsGrid({ metrics }: MetricsGridProps) {
     </div>
   );
 }
-`;

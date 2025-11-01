@@ -1,4 +1,3 @@
-const SIGNAL_BROADCASTER = `
 import type { TradingSignal } from '../types';
 
 class SignalBroadcaster {
@@ -25,4 +24,3 @@ class SignalBroadcaster {
 }
 
 export const signalBroadcaster = new SignalBroadcaster();
-`;

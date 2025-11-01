@@ -1,4 +1,3 @@
-const MAIN_PAGE = `
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -67,7 +66,7 @@ export default function DashboardPage() {
         if (data.type === 'signal') {
           const signal = data.data as TradingSignal;
           setSignals(prev => new Map(prev).set(signal.instrumentKey, signal));
-          toast.info(\`New signal: \${signal.instrumentKey} - \${signal.signal}\`);
+          toast.info(`New signal: ${signal.instrumentKey} - ${signal.signal}`);
         }
       } catch (error) {
         console.error('Error processing SSE message:', error);
@@ -102,7 +101,7 @@ export default function DashboardPage() {
             
             <div className="flex items-center gap-4">
               <Badge variant={connected ? 'default' : 'destructive'} className="gap-1">
-                <div className={\`w-2 h-2 rounded-full \${connected ? 'bg-green-500 animate-pulse' : 'bg-red-500'}\`} />
+                <div className={`w-2 h-2 rounded-full ${connected ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
                 {connected ? 'Live' : 'Disconnected'}
               </Badge>
             </div>
@@ -213,4 +212,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-`;

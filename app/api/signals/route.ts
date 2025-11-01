@@ -1,4 +1,3 @@
-const API_SIGNALS = `
 import { NextResponse } from 'next/server';
 import { DatabaseService } from '@/lib/db/queries';
 
@@ -25,4 +24,3 @@ export async function GET() {
     );
   }
 }
-`;
